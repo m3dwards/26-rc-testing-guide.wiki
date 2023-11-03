@@ -7,12 +7,12 @@ Topics proposed and how they could be tested by a user
 * [Submit package](#Submit-Package)
 * [macOS zip packaging](#MacOs-zip-packaging)
 * [Deprecation of creating new legacy wallets](#Deprecation-of-creating-new-legacy-wallets)
+* [Ancestor Aware Funding](#Ancestor-Aware-Funding)
+* [Outbound connection management](#Outbound-connection-management)
+* [RPC: Accept options as named-only parameters](RPC-Accept-options-as-named-only-parameters)
 
 
-Ancestor Aware Funding - PR #26152
-Outbound connection management - PR #27213
 
-RPC: Accept options as named-only parameters - PR #26485
 RPC: Importmempool - PR #27460
 RPC: add getprioritisedtransactions - PR #27501
 
@@ -111,4 +111,44 @@ Not sure if this one is valuable to ask users to test as it's a simple change an
 1) Run GUI
 2) Observe can't create legacy wallet
 
+***
 
+## Ancestor Aware Funding
+
+Main contact: murchandamus
+
+### PR
+
+[bitcoin/bitcoin#26152](https://github.com/bitcoin/bitcoin/pull/26152) Bump unconfirmed ancestor transactions to target feerate
+
+### Proposed way to test in testing guide
+
+1) Run on regtest
+
+***
+
+## Outbound connection management
+
+Main contact: amiti/mzumsande
+
+### PR
+
+[bitcoin/bitcoin#27213](https://github.com/bitcoin/bitcoin/pull/27213) p2p: Diversify automatic outbound connections with respect to networks
+
+### Proposed way to test in testing guide
+
+1) Run on regtest
+
+***
+
+## RPC: Accept options as named-only parameters
+
+Main contact: ryanofsky
+
+### PR
+
+[bitcoin/bitcoin#26485](https://github.com/bitcoin/bitcoin/pull/26485) RPC: Accept options as named-only parameters
+
+### Proposed way to test in testing guide
+
+1) Run on regtest
