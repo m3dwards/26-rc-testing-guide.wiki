@@ -20,7 +20,9 @@ None exhaustive list of related PRs
 * [bitcoin/bitcoin#27479](https://github.com/bitcoin/bitcoin/pull/27479) BIP324: ElligatorSwift integrations
 * [bitcoin/bitcoin#24748](https://github.com/bitcoin/bitcoin/pull/24748) test/BIP324: functional tests for v2 P2P encryption
 
-## How it's tested in code
-
 ## Proposed way to test in testing guide
+
+1) run on mainnet
+2) connect to xxxx that we know supports v2 protocol
+3) check logs that some connections are using v2 and some are using v1
 
