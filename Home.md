@@ -10,13 +10,8 @@ Topics proposed and how they could be tested by a user
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
 * [Outbound connection management](#Outbound-connection-management)
 * [RPC: Accept options as named-only parameters](RPC-Accept-options-as-named-only-parameters)
-
-
-
-RPC: Importmempool - PR #27460
-RPC: add getprioritisedtransactions - PR #27501
-
-
+* [RPC: Importmempool](RPC-Importmempool)
+* [RPC: add getprioritisedtransactions](RPC-add-getprioritisedtransactions)
 
 ***
 
@@ -148,6 +143,34 @@ Main contact: ryanofsky
 ### PR
 
 [bitcoin/bitcoin#26485](https://github.com/bitcoin/bitcoin/pull/26485) RPC: Accept options as named-only parameters
+
+### Proposed way to test in testing guide
+
+1) Run on regtest
+
+***
+
+## RPC: Importmempool
+
+Main contact: maflcko
+
+### PR
+
+[bitcoin/bitcoin#27460](https://github.com/bitcoin/bitcoin/pull/27460) rpc: Add importmempool RPC
+
+### Proposed way to test in testing guide
+
+1) Run on regtest
+
+***
+
+## RPC: add getprioritisedtransactions
+
+Main contact: glozow
+
+### PR
+
+[bitcoin/bitcoin#27501](https://github.com/bitcoin/bitcoin/pull/27501) mempool / rpc: add getprioritisedtransactions, delete a mapDeltas entry when delta==0
 
 ### Proposed way to test in testing guide
 
