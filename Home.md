@@ -132,7 +132,16 @@ Main contact: amiti/mzumsande
 
 ### Proposed way to test in testing guide
 
-1) Run on regtest
+1) Run on mainnet
+2) Add multiple networks (tor, I2P, CJDNS)
+3) Observe that node connects to at least one peer in all of these networks
+
+Alternative testing using warnet
+
+1) Run warnet with hundreds of IPV4 nodes and a handful of tor/i2p/cjdns nodes
+2) Observe that the multi network nodes all find and connect with each other
+
+(idea is that before the PR a multi network node would be happy just connecting to the plentiful IPV4 nodes)
 
 ***
 
