@@ -1,10 +1,12 @@
-# V2 Transport - BIP 324
+# 26 RC Topics and how to test them
+
+## V2 Transport - BIP 324
 
 Main contact: sipa
 
 BIP: [324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki)
 
-## PRs
+### PRs
 
 [bitcoin/bitcoin#28196](https://github.com/bitcoin/bitcoin/pull/28196) BIP324 connection support
 
@@ -20,22 +22,20 @@ None exhaustive list of related PRs
 * [bitcoin/bitcoin#27479](https://github.com/bitcoin/bitcoin/pull/27479) BIP324: ElligatorSwift integrations
 * [bitcoin/bitcoin#24748](https://github.com/bitcoin/bitcoin/pull/24748) test/BIP324: functional tests for v2 P2P encryption
 
-## Proposed way to test in testing guide
+### Proposed way to test in testing guide
 
 1) run on mainnet
 2) connect to xxxx that we know supports v2 protocol
 3) check logs that some connections are using v2 and some are using v1
 
-
-
-# TapMiniscript
+## TapMiniscript
 
 Main contact: darosior
 
-## PRs
+### PRs
 
 [bitcoin/bitcoin#27255](https://github.com/bitcoin/bitcoin/pull/27255) MiniTapscript: port Miniscript to Tapscript
 
-## Proposed way to test in testing guide
+### Proposed way to test in testing guide
 
 1) run on regtest
