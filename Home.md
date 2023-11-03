@@ -9,9 +9,9 @@ Topics proposed and how they could be tested by a user
 * [Deprecation of creating new legacy wallets](#Deprecation-of-creating-new-legacy-wallets)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
 * [Outbound connection management](#Outbound-connection-management)
-* [RPC: Accept options as named-only parameters](RPC-Accept-options-as-named-only-parameters)
-* [RPC: Importmempool](RPC-Importmempool)
-* [RPC: add getprioritisedtransactions](RPC-add-getprioritisedtransactions)
+* [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters)
+* [RPC: Importmempool](#RPC-Importmempool)
+* [RPC: add getprioritisedtransactions](#RPC-add-getprioritisedtransactions)
 
 ***
 
