@@ -4,6 +4,18 @@ Topics proposed and how they could be tested by a user
 
 * [V2 Transport - BIP 324](#V2-Transport---BIP-324)
 * [TapMiniscript](#TapMiniscript)
+* [Submit package](#Submit-Package)
+* [macOS zip packaging](#MacOs-zip-packaging)
+
+
+Importmempool rpc - PR #27460
+RPC: Accept options as named-only parameters - PR #26485
+Deprecation of creating new legacy wallets - PR bitcoin-core/gui#764
+Ancestor Aware Funding - PR #26152
+Outbound connection management - PR #27213
+RPC: add getprioritisedtransactions - PR #27501
+
+
 
 ***
 
@@ -41,10 +53,43 @@ None exhaustive list of related PRs
 
 Main contact: darosior
 
-### PRs
+### PR
 
 [bitcoin/bitcoin#27255](https://github.com/bitcoin/bitcoin/pull/27255) MiniTapscript: port Miniscript to Tapscript
 
 ### Proposed way to test in testing guide
 
 1) run on regtest
+
+***
+
+## Submit package
+
+Main contact: glozow
+
+### PR
+
+[bitcoin/bitcoin#27609](https://github.com/bitcoin/bitcoin/pull/27609) rpc: allow submitpackage to be called outside of regtest
+
+### Proposed way to test in testing guide
+
+1) run on regtest
+
+***
+
+## MacOs zip packaging
+
+Main contact: hebasto/fanquake
+
+### PR
+
+[bitcoin/bitcoin#28432](https://github.com/bitcoin/bitcoin/pull/28432) build: Produce a .zip for macOS distribution
+
+### Proposed way to test in testing guide
+
+1) compile from source on a mac and check zip works
+
+or
+
+1) download zip from bitcoincore.org and check it works
+
