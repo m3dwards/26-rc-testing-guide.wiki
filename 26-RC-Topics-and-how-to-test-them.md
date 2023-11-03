@@ -1,0 +1,41 @@
+# V2 Transport - BIP 324
+
+Main contact: sipa
+
+BIP: [324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki)
+
+## PRs
+
+[bitcoin/bitcoin#28196](https://github.com/bitcoin/bitcoin/pull/28196) BIP324 connection support
+
+None exhaustive list of related PRs
+
+* [bitcoin/bitcoin#28634](https://github.com/bitcoin/bitcoin/pull/28634) test: BIP324: add check for detection of missing garbage terminator
+* [bitcoin/bitcoin#28588](https://github.com/bitcoin/bitcoin/pull/28588) test: BIP324: add checks for v1 prefix matching / wrong network magic detection
+* [bitcoin-core/gui#754](https://github.com/bitcoin-core/gui/pull/754) Add BIP324-specific labels to peer details
+* [bitcoin/bitcoin#28331](https://github.com/bitcoin/bitcoin/pull/28331) BIP324 integration
+* [bitcoin/bitcoin#28433](https://github.com/bitcoin/bitcoin/pull/28433) Follow-up to BIP324 connection support
+* [bitcoin/bitcoin#28267](https://github.com/bitcoin/bitcoin/pull/28267) crypto: BIP324 ciphersuite follow-up
+* [bitcoin/bitcoin#28008](https://github.com/bitcoin/bitcoin/pull/28008) BIP324 ciphersuite
+* [bitcoin/bitcoin#27479](https://github.com/bitcoin/bitcoin/pull/27479) BIP324: ElligatorSwift integrations
+* [bitcoin/bitcoin#24748](https://github.com/bitcoin/bitcoin/pull/24748) test/BIP324: functional tests for v2 P2P encryption
+
+## Proposed way to test in testing guide
+
+1) run on mainnet
+2) connect to xxxx that we know supports v2 protocol
+3) check logs that some connections are using v2 and some are using v1
+
+
+
+# TapMiniscript
+
+Main contact: darosior
+
+## PRs
+
+[bitcoin/bitcoin#27255](https://github.com/bitcoin/bitcoin/pull/27255) MiniTapscript: port Miniscript to Tapscript
+
+## Proposed way to test in testing guide
+
+1) run on regtest
