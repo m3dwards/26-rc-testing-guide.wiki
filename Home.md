@@ -1,5 +1,12 @@
 # 26 RC Topics and how to test them
 
+Topics proposed and how they could be tested by a user
+
+* [V2 Transport - BIP 324](#V2-Transport---BIP-324)
+* [TapMiniscript](#TapMiniscript)
+
+***
+
 ## V2 Transport - BIP 324
 
 Main contact: sipa
@@ -27,6 +34,8 @@ None exhaustive list of related PRs
 1) run on mainnet
 2) connect to xxxx that we know supports v2 protocol
 3) check logs that some connections are using v2 and some are using v1
+
+***
 
 ## TapMiniscript
 
