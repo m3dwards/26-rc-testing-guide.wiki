@@ -6,13 +6,14 @@ Topics proposed and how they could be tested by a user
 * [TapMiniscript](#TapMiniscript)
 * [Submit package](#Submit-Package)
 * [macOS zip packaging](#MacOs-zip-packaging)
+* [Deprecation of creating new legacy wallets](#Deprecation-of-creating-new-legacy-wallets)
 
 
-Importmempool rpc - PR #27460
-RPC: Accept options as named-only parameters - PR #26485
-Deprecation of creating new legacy wallets - PR bitcoin-core/gui#764
 Ancestor Aware Funding - PR #26152
 Outbound connection management - PR #27213
+
+RPC: Accept options as named-only parameters - PR #26485
+RPC: Importmempool - PR #27460
 RPC: add getprioritisedtransactions - PR #27501
 
 
@@ -92,4 +93,22 @@ Main contact: hebasto/fanquake
 or
 
 1) download zip from bitcoincore.org and check it works
+
+***
+
+## Deprecation of creating new legacy wallets
+
+Main contact: furszy/maflcko
+
+Not sure if this one is valuable to ask users to test as it's a simple change and it's been confirmed in comments.
+
+### PR
+
+[bitcoin-core/gui#764](https://github.com/bitcoin-core/gui/pull/764) Remove legacy wallet creation
+
+### Proposed way to test in testing guide
+
+1) Run GUI
+2) Observe can't create legacy wallet
+
 
