@@ -39,9 +39,12 @@ None exhaustive list of related PRs
 
 ### Proposed way to test in testing guide
 
-1) run on mainnet
-2) connect to xxxx that we know supports v2 protocol
-3) check logs that some connections are using v2 and some are using v1
+1) run on regtest
+2) setup three nodes on different ports, 2 nodes supporting v2 protocol and 1 not
+2) connect nodes together
+3) check logs and see that the correct protocol is being used
+
+Would it be possible to connect a to b and b to c and let a and c connect to each other using gossip? This would test both manual and automatic connections.
 
 ***
 
