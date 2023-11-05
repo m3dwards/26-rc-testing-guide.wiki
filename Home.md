@@ -58,7 +58,8 @@ Main contact: darosior
 
 ### Proposed way to test in testing guide
 
-1) run on regtest
+1) Run on regtest
+2) TBD
 
 ***
 
@@ -73,6 +74,7 @@ Main contact: glozow
 ### Proposed way to test in testing guide
 
 1) run on regtest
+2) TBD
 
 ***
 
@@ -162,6 +164,7 @@ Main contact: ryanofsky
 ### Proposed way to test in testing guide
 
 1) Run on regtest
+2) Call the importmempool RPC using named-only parameters
 
 ***
 
@@ -176,6 +179,9 @@ Main contact: maflcko
 ### Proposed way to test in testing guide
 
 1) Run on regtest
+2) Export mempool using???
+3) Import mempool using RPC
+4) Observe??
 
 ***
 
@@ -190,3 +196,5 @@ Main contact: glozow
 ### Proposed way to test in testing guide
 
 1) Run on regtest
+2) Call RPC
+3) Observe??
