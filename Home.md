@@ -122,6 +122,9 @@ Main contact: murchandamus
 ### Proposed way to test in testing guide
 
 1) Run on regtest
+2) Mine yourself a few block rewards
+3) Send yourself a ton of unconfirmed transactions with increasing recipient amounts and feerates
+4) Note the feerates you are asking for, which ancestors get bumped by the transaction, and which feerates your new child actually pays
 
 ***
 
