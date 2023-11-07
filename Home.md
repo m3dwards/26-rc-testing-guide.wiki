@@ -144,6 +144,7 @@ Main contact: amiti/mzumsande
 1) Run on mainnet
 2) Add multiple networks (tor, I2P, CJDNS)
 3) Observe that node connects to at least one peer in all of these networks
+4) Make sure to include clear instructions to stop IBD after the test in finished
 
 Alternative testing using warnet
 
