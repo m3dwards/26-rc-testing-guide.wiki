@@ -547,7 +547,7 @@ Before beginning make you you have already [stopped your node and cleaned the da
 How to test this improvement:
 
 1) Run on mainnet
-2) Add multiple networks (tor, I2P, CJDNS)
+2) Configure multiple networks (IP4/6, tor, I2P, CJDNS)
 3) Observe that node connects to at least one peer in all of these networks
 4) As you are on mainnet remember to shutdown bitcoind when you are finished
 
@@ -566,20 +566,7 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 
 ## RPC: Accept options as named-only parameters
 
-Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
-
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
-Main contact: ryanofsky
-
-### PR
-
-[bitcoin/bitcoin#26485](https://github.com/bitcoin/bitcoin/pull/26485) RPC: Accept options as named-only parameters
-
-### Proposed way to test in testing guide
-
-1) Run on regtest
-2) Call the importmempool RPC using named-only parameters
+We will test this PR whilst testing the importmempool RPC.
 
 ***
 
@@ -587,20 +574,12 @@ Main contact: ryanofsky
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
-Main contact: maflcko
-
-### PR
-
-[bitcoin/bitcoin#27460](https://github.com/bitcoin/bitcoin/pull/27460) rpc: Add importmempool RPC
-
-### Proposed way to test in testing guide
-
 1) Run on regtest
 2) Export mempool using???
 3) Import mempool using RPC
 4) Observe??
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
 
