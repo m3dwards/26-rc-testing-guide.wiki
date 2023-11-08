@@ -540,29 +540,27 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 
 ## Outbound connection management
 
+The motivation behind this PR is to try to maintain at least one connection per network type (IPV4/6, tor, I2P, CJDNS).
+
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
-Main contact: amiti/mzumsande
-
-### PR
-
-[bitcoin/bitcoin#27213](https://github.com/bitcoin/bitcoin/pull/27213) p2p: Diversify automatic outbound connections with respect to networks
-
-### Proposed way to test in testing guide
+How to test this improvement:
 
 1) Run on mainnet
 2) Add multiple networks (tor, I2P, CJDNS)
 3) Observe that node connects to at least one peer in all of these networks
-4) Make sure to include clear instructions to stop IBD after the test in finished
+4) As you are on mainnet remember to shutdown bitcoind when you are finished
 
-Alternative testing using warnet
+The problem with the above test is that it is entirely possible you would have had connections to all of those networks by chance. We can't prove the PR helped in this regard. It is beyond the scope of this testing document but one idea for how we could try to have more confidence that the PR is working is to setup a contrived network, perhaps using the [Warnet](https://github.com/bitcoin-dev-project/warnet) tool.
+
+Alternative testing idea using warnet
 
 1) Run warnet with hundreds of IPV4 nodes and a handful of tor/i2p/cjdns nodes
 2) Observe that the multi network nodes all find and connect with each other
 
-(idea is that before the PR a multi network node would be happy just connecting to the plentiful IPV4 nodes)
+The idea is that before the PR a multi network node would be happy just connecting to the plentiful IPV4 nodes.
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
 
