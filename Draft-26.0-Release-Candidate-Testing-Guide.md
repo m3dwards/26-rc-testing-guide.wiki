@@ -16,10 +16,10 @@ Changes covered in this testing guide include:
 * [Submit package](#Submit-Package) ([PR](https://github.com/bitcoin/bitcoin/pull/27609))
 * [macOS zip packaging](#MacOs-zip-packaging) [PR](https://github.com/bitcoin/bitcoin/pull/28432)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding) ([PR](https://github.com/bitcoin/bitcoin/pull/26152))
-* [Outbound connection management](#Outbound-connection-management)
-* [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters)
-* [RPC: Importmempool](#RPC-Importmempool)
-* [RPC: add getprioritisedtransactions](#RPC-add-getprioritisedtransactions)
+* [Outbound connection management](#Outbound-connection-management) ([PR](https://github.com/bitcoin/bitcoin/pull/27213))
+* [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters) ([PR](https://github.com/bitcoin/bitcoin/pull/26485))
+* [RPC: Importmempool](#RPC-Importmempool) ([PR](https://github.com/bitcoin/bitcoin/pull/27460))
+* [RPC: add getprioritisedtransactions](#RPC-add-getprioritisedtransactions) ([PR](https://github.com/bitcoin/bitcoin/pull/27501))
 
 ***
 
