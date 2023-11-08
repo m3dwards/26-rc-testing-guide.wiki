@@ -13,7 +13,7 @@ Changes covered in this testing guide include:
 
 * [V2 Transport - BIP 324](#V2-Transport---BIP-324) ([PR](https://github.com/bitcoin/bitcoin/pull/28196))
 * [TapMiniscript](#TapMiniscript) ([PR](https://github.com/bitcoin/bitcoin/pull/27255))
-* [Submit package](#Submit-Package)
+* [Submit package](#Submit-Package) ([PR](https://github.com/bitcoin/bitcoin/pull/27609))
 * [macOS zip packaging](#MacOs-zip-packaging)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
 * [Outbound connection management](#Outbound-connection-management)
@@ -372,22 +372,27 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 
 ## Submit package
 
-Main contact: glozow
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-### PR
+A signet version of this test is being devised to avoid having to run on mainnet. The issue is that a high fee environment is required which isn't straightforward to have on signet.
 
-[bitcoin/bitcoin#27609](https://github.com/bitcoin/bitcoin/pull/27609) rpc: allow submitpackage to be called outside of regtest
+Example steps on mainnet or signet (just for reference, run at your own risk if on mainnet):
 
-### Proposed way to test in testing guide
+1) Generate an address
+2) Create a 1sat/vbyte tx A that sends money to it
+3) Create a 50 sat/vbyte tx B that spends from A
+4) Use submit package RPC and see if it gets added to mempool
+5) Transaction *shouldn't* propagate in a high fee environment
 
-1) run on regtest
-2) TBD
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
 
 ## MacOs zip packaging
 
-Main contact: hebasto/fanquake
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ### PR
 
@@ -403,24 +408,11 @@ or
 
 ***
 
-## Deprecation of creating new legacy wallets
-
-Main contact: furszy/maflcko
-
-Not sure if this one is valuable to ask users to test as it's a simple change and it's been confirmed in comments.
-
-### PR
-
-[bitcoin-core/gui#764](https://github.com/bitcoin-core/gui/pull/764) Remove legacy wallet creation
-
-### Proposed way to test in testing guide
-
-1) Run GUI
-2) Observe can't create legacy wallet
-
-***
-
 ## Ancestor Aware Funding
+
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 Main contact: murchandamus
 
@@ -438,6 +430,10 @@ Main contact: murchandamus
 ***
 
 ## Outbound connection management
+
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 Main contact: amiti/mzumsande
 
@@ -463,6 +459,10 @@ Alternative testing using warnet
 
 ## RPC: Accept options as named-only parameters
 
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
+
 Main contact: ryanofsky
 
 ### PR
@@ -477,6 +477,10 @@ Main contact: ryanofsky
 ***
 
 ## RPC: Importmempool
+
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 Main contact: maflcko
 
@@ -494,6 +498,10 @@ Main contact: maflcko
 ***
 
 ## RPC: add getprioritisedtransactions
+
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 Main contact: glozow
 
