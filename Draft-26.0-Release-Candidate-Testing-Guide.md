@@ -11,7 +11,7 @@ This can be as simple as testing the same features in this guide but trying it a
 
 Changes covered in this testing guide include:
 
-* [V2 Transport - BIP 324](#V2-Transport---BIP-324)
+* [V2 Transport - BIP 324](#V2-Transport---BIP-324) ([PR](https://github.com/bitcoin/bitcoin/pull/28196))
 * [TapMiniscript](#TapMiniscript)
 * [Submit package](#Submit-Package)
 * [macOS zip packaging](#MacOs-zip-packaging)
@@ -83,7 +83,7 @@ bcli [cli args]
 
 **Start node**
 ```shell
- cd $DATA_DIR && echo "regtest=1" >> bitcoin.conf && cd ~
+ cd $DATA_DIR && echo "regtest=1" >> bitcoin.conf && cd -
 ```
 ```shell
  bitcoind-test
@@ -126,25 +126,20 @@ mkdir $DATA_DIR
 
 ## V2 Transport - BIP 324
 
-Main contact: sipa
+**Reset from previous test**
+```shell
+rm -r $DATA_DIR
+mkdir $DATA_DIR
+```
 
-BIP: [324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki)
+Add `signet=1` in the bitcoin.conf to use the signet network for testing.
 
-### PRs
-
-[bitcoin/bitcoin#28196](https://github.com/bitcoin/bitcoin/pull/28196) BIP324 connection support
-
-None exhaustive list of related PRs
-
-* [bitcoin/bitcoin#28634](https://github.com/bitcoin/bitcoin/pull/28634) test: BIP324: add check for detection of missing garbage terminator
-* [bitcoin/bitcoin#28588](https://github.com/bitcoin/bitcoin/pull/28588) test: BIP324: add checks for v1 prefix matching / wrong network magic detection
-* [bitcoin-core/gui#754](https://github.com/bitcoin-core/gui/pull/754) Add BIP324-specific labels to peer details
-* [bitcoin/bitcoin#28331](https://github.com/bitcoin/bitcoin/pull/28331) BIP324 integration
-* [bitcoin/bitcoin#28433](https://github.com/bitcoin/bitcoin/pull/28433) Follow-up to BIP324 connection support
-* [bitcoin/bitcoin#28267](https://github.com/bitcoin/bitcoin/pull/28267) crypto: BIP324 ciphersuite follow-up
-* [bitcoin/bitcoin#28008](https://github.com/bitcoin/bitcoin/pull/28008) BIP324 ciphersuite
-* [bitcoin/bitcoin#27479](https://github.com/bitcoin/bitcoin/pull/27479) BIP324: ElligatorSwift integrations
-* [bitcoin/bitcoin#24748](https://github.com/bitcoin/bitcoin/pull/24748) test/BIP324: functional tests for v2 P2P encryption
+```shell 
+ cd $DATA_DIR && echo "signet=1" >> bitcoin.conf && cd -
+```
+```shell
+bitcoind-test
+```
 
 ### Proposed way to test in testing guide
 
