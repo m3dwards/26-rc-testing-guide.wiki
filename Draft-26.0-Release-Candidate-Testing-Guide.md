@@ -423,17 +423,116 @@ Create a wallet
 ```shell
 bcli createwallet test-wallet
 ```
+```shell
+{
+  "name": "test-wallet"
+}
+```
 
 Mine yourself some block rewards
 
 ```shell
-bcli -rpcwallet=test-wallet -generate 100
+bcli -rpcwallet=test-wallet -generate 1
 ```
 
-1) Run on regtest
-2) Mine yourself a few block rewards
-3) Send yourself a ton of unconfirmed transactions with increasing recipient amounts and feerates
-4) Note the feerates you are asking for, which ancestors get bumped by the transaction, and which feerates your new child actually pays
+Make another wallet to mine to to get previous transaction confirmed
+
+```shell
+bcli createwallet another-wallet
+```
+```shell
+{
+  "name": "another-wallet"
+}
+```
+```shell
+bcli -rpcwallet=another-wallet -generate 100
+```
+
+Create an address with test wallet
+
+```shell
+bcli -rpcwallet=test-wallet getnewaddress
+```
+```shell
+bcrt1qwqnjhrp535gxul8rry2jg4xv4rq26ptlg9xqkg
+```
+
+Send a 1BTC, 10 sat per vbyte transaction to yourself using your 50btc block reward
+
+```shell
+ bcli -rpcwallet=test-wallet send '{"bcrt1qwqnjhrp535gxul8rry2jg4xv4rq26ptlg9xqkg": 1}' null "unset" 10
+```
+
+This transaction will remain unconfirmed unless we mine a block (which we wont)
+
+Get another address:
+
+```shell
+bcli -rpcwallet=test-wallet getnewaddress
+```
+```shell
+bcrt1qzwd6gz6dvu6yeh9cl6vdky4a2qszrmlymkugp5
+```
+
+Now send a 2BTC, 20 sat per vbyte transaction to yourself
+
+```shell
+ bcli -rpcwallet=test-wallet send '{"bcrt1qzwd6gz6dvu6yeh9cl6vdky4a2qszrmlymkugp5": 2}' null "unset" 20
+```
+
+As this second transaction will use the original 1BTC, 10 sat per vbyte transaction's output it would require both transactions to be included in a block. The PR tries to ensure that this child transaction is aware of that ancestor and sets it's fee sufficiently high so that when you average both transactions' fees out they hit your new target (20 sats per vbyte in this case).
+
+Let's look at the transactions on this test wallet and their fees:
+
+```shell
+bcli -rpcwallet=test-wallet listtransactions
+```
+```
+[
+  {
+    ...
+    "category": "generate",
+    "amount": 50.00000000,
+    "label": "",
+    "vout": 0,
+    "abandoned": false,
+    "confirmations": 101,
+    "generated": true,
+    ...
+  },
+  ...
+  {
+    "address": "bcrt1qwqnjhrp535gxul8rry2jg4xv4rq26ptlg9xqkg",
+    "category": "send",
+    "amount": -1.00000000,
+    "label": "",
+    "vout": 1,
+    "fee": -0.00001410,
+    "confirmations": 0,
+    "trusted": true,
+    "txid": "3c6f4e09becd0ba3c586535b6e3abdafd766c0e2fc1df5f24c162c60a88dc3e9",
+    "wtxid": "de4b240151e07120cae459e40e24b6b2d71d11bd769e6a698741c1b23ce9cf96",
+    ...
+  },
+  ...
+  {
+    "address": "bcrt1qzwd6gz6dvu6yeh9cl6vdky4a2qszrmlymkugp5",
+    "category": "send",
+    "amount": -2.00000000,
+    "label": "",
+    "vout": 0,
+    "fee": -0.00004230,
+    "confirmations": 0,
+    "trusted": true,
+    "txid": "3b22b7c7e78f4369177109437bbafe0be47393a12b637c1ac506fa9283fd774e",
+    "wtxid": "050e8332d302578cf0c3f3019454d4ab921aeed36ff6ba498b52ad6b2c60b7eb",
+    ...
+  }
+]
+```
+
+Pay attention to the fees paid. The fee on the first transaction was 1410 sats and the fee on the second was 4230. If we add these two fees together we get 5640 sats but that's obviously paying for two transactions. So if we assume equal weight and divide by two we get an average of 2820 paid per tx. This is double the 1410 sats we paid when we asked for 10 sats a vbyte. So the average across both appears to be 20 sats per vbyte as requested by our second transaction.
 
 Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
