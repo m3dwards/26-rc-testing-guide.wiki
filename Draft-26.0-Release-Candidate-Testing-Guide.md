@@ -14,7 +14,7 @@ Changes covered in this testing guide include:
 * [V2 Transport - BIP 324](#V2-Transport---BIP-324) ([PR](https://github.com/bitcoin/bitcoin/pull/28196))
 * [TapMiniscript](#TapMiniscript) ([PR](https://github.com/bitcoin/bitcoin/pull/27255))
 * [Submit package](#Submit-Package) ([PR](https://github.com/bitcoin/bitcoin/pull/27609))
-* [macOS zip packaging](#MacOs-zip-packaging)
+* [macOS zip packaging](#MacOs-zip-packaging) [PR](https://github.com/bitcoin/bitcoin/pull/28432)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
 * [Outbound connection management](#Outbound-connection-management)
 * [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters)
@@ -390,21 +390,17 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 
 ## MacOs zip packaging
 
-Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+This one should be relatively straightforward to test if you are on MacOS.
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
+Either:
 
-### PR
+1) [Compile from source](https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md) on a mac and check zip works
 
-[bitcoin/bitcoin#28432](https://github.com/bitcoin/bitcoin/pull/28432) build: Produce a .zip for macOS distribution
+Or 
 
-### Proposed way to test in testing guide
+2) Download [MacOs Zip](https://bitcoincore.org/bin/bitcoin-core-26.0/test.rc2/) from bitcoincore.org and check it works
 
-1) compile from source on a mac and check zip works
-
-or
-
-1) download zip from bitcoincore.org and check it works
+Remember to shut bitcoin down as it will start running the initial block download on mainnet if you haven't configured a config file instructing it to do otherwise.
 
 ***
 
