@@ -6,7 +6,6 @@ Topics proposed and how they could be tested by a user
 * [TapMiniscript](#TapMiniscript)
 * [Submit package](#Submit-Package)
 * [macOS zip packaging](#MacOs-zip-packaging)
-* [Deprecation of creating new legacy wallets](#Deprecation-of-creating-new-legacy-wallets)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
 * [Outbound connection management](#Outbound-connection-management)
 * [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters)
@@ -17,7 +16,7 @@ Topics proposed and how they could be tested by a user
 
 ## V2 Transport - BIP 324
 
-Main contact: sipa
+Main contact: darosior/sipa
 
 BIP: [324](https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki)
 
@@ -94,23 +93,6 @@ Main contact: hebasto/fanquake
 or
 
 1) download zip from bitcoincore.org and check it works
-
-***
-
-## Deprecation of creating new legacy wallets
-
-Main contact: furszy/maflcko
-
-Not sure if this one is valuable to ask users to test as it's a simple change and it's been confirmed in comments.
-
-### PR
-
-[bitcoin-core/gui#764](https://github.com/bitcoin-core/gui/pull/764) Remove legacy wallet creation
-
-### Proposed way to test in testing guide
-
-1) Run GUI
-2) Observe can't create legacy wallet
 
 ***
 
