@@ -15,7 +15,7 @@ Changes covered in this testing guide include:
 * [TapMiniscript](#TapMiniscript) ([PR](https://github.com/bitcoin/bitcoin/pull/27255))
 * [Submit package](#Submit-Package) ([PR](https://github.com/bitcoin/bitcoin/pull/27609))
 * [macOS zip packaging](#MacOs-zip-packaging) [PR](https://github.com/bitcoin/bitcoin/pull/28432)
-* [Ancestor Aware Funding](#Ancestor-Aware-Funding)
+* [Ancestor Aware Funding](#Ancestor-Aware-Funding) ([PR](https://github.com/bitcoin/bitcoin/pull/26152))
 * [Outbound connection management](#Outbound-connection-management)
 * [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters)
 * [RPC: Importmempool](#RPC-Importmempool)
@@ -408,20 +408,34 @@ Remember to shut bitcoin down as it will start running the initial block downloa
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
+Run on regtest:
 
-Main contact: murchandamus
+```shell
+echo "regtest=1" >> $DATA_DIR/bitcoin.conf
+```
 
-### PR
+```shell
+bitcoind-test -daemon
+```
 
-[bitcoin/bitcoin#26152](https://github.com/bitcoin/bitcoin/pull/26152) Bump unconfirmed ancestor transactions to target feerate
+Create a wallet
 
-### Proposed way to test in testing guide
+```shell
+bcli createwallet test-wallet
+```
+
+Mine yourself some block rewards
+
+```shell
+bcli -rpcwallet=test-wallet -generate 100
+```
 
 1) Run on regtest
 2) Mine yourself a few block rewards
 3) Send yourself a ton of unconfirmed transactions with increasing recipient amounts and feerates
 4) Note the feerates you are asking for, which ancestors get bumped by the transaction, and which feerates your new child actually pays
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
 
