@@ -12,7 +12,7 @@ This can be as simple as testing the same features in this guide but trying it a
 Changes covered in this testing guide include:
 
 * [V2 Transport - BIP 324](#V2-Transport---BIP-324) ([PR](https://github.com/bitcoin/bitcoin/pull/28196))
-* [TapMiniscript](#TapMiniscript)
+* [TapMiniscript](#TapMiniscript) ([PR](https://github.com/bitcoin/bitcoin/pull/27255))
 * [Submit package](#Submit-Package)
 * [macOS zip packaging](#MacOs-zip-packaging)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding)
@@ -83,7 +83,7 @@ bcli [cli args]
 
 **Start node**
 ```shell
- cd $DATA_DIR && echo "regtest=1" >> bitcoin.conf && cd -
+echo "regtest=1" >> $DATA_DIR/bitcoin.conf
 ```
 ```shell
  bitcoind-test
@@ -114,8 +114,6 @@ Between sections in this guide, it's recommended to stop your node and wipe the 
 bcli stop
 ```
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
 **Wipe and recreate the directory**
 ```shell
 rm -r $DATA_DIR
@@ -126,45 +124,111 @@ mkdir $DATA_DIR
 
 ## V2 Transport - BIP 324
 
-**Reset from previous test**
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
+
+Add `signet=1` and `v2transport=1` in the bitcoin.conf to use the signet network for testing.
+
 ```shell
-rm -r $DATA_DIR
-mkdir $DATA_DIR
+echo "signet=1" >> $DATA_DIR/bitcoin.conf
+echo "v2transport=1" >> $DATA_DIR/bitcoin.conf
 ```
 
-Add `signet=1` in the bitcoin.conf to use the signet network for testing.
-
-```shell 
- cd $DATA_DIR && echo "signet=1" >> bitcoin.conf && cd -
-```
 ```shell
-bitcoind-test
+bitcoind-test -daemon
 ```
 
-### Proposed way to test in testing guide
+Connect to a signet node supporting V2. Two nodes on signet that should support V2 Transport are: 
 
-1) run on regtest
-2) setup three nodes on different ports, 2 nodes supporting v2 protocol and 1 not
-2) connect nodes together
-3) check logs and see that the correct protocol is being used
+* `bitcoin.achow101.com:38333`
+* `175.45.182.145:38333`.
 
-Would it be possible to connect a to b and b to c and let a and c connect to each other using gossip? This would test both manual and automatic connections.
+```shell
+bcli bcli addnode <node ip or hostname>:38333 add true
+```
+
+Check that you have successfully connected using V2 Transport:
+
+```shell
+bcli getpeerinfo
+```
+
+```shell
+[
+  ...
+  {
+    "id": 15,
+    "addr": "bitcoin.achow101.com:38333",
+    ...
+    "connection_type": "manual",
+    "transport_protocol_type": "v2",
+    "session_id": "7c081213779063150191fe0295da0dd18d95c9b4dc67809cc4ed9fb9e112ca71"
+  }
+]
+```
+
+This successfully tested manual v2 connections. To see more logging consider enabling net logging with:
+
+```shell
+bcli logging "[\"net\"]"
+```
+
+To view anything related to V2 Transport the logs:
+
+```shell
+cat $DATA_DIR/signet/debug.log | grep v2
+```
+
+Please check to see if you have also connected to an automatic v2 peer which is one that you didn't explicitly try to connect but your node would have become aware of via gossip.
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
 
 ## TapMiniscript
 
-Main contact: darosior
+Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-### PR
+We can run this test on regtest:
 
-[bitcoin/bitcoin#27255](https://github.com/bitcoin/bitcoin/pull/27255) MiniTapscript: port Miniscript to Tapscript
+```shell
+echo "regtest=1" >> $DATA_DIR/bitcoin.conf
+```
 
-### Proposed way to test in testing guide
 
-1) Run on regtest
+
+To begin 
 2) use the following descriptor `tr(multi_a(2,029ffbe722b147f3035c87cb1c60b9a5947dd49c774cc31e94773478711a929ac0,025f05815e3a1a8a83bfbb03ce016c9a2ee31066b98f567f6227df1d76ec4bd143,025625f41e4a065efc06d5019cbbd56fe8c07595af1231e7cbc03fafb87ebb71ec))`
 3) Observe it works??
+
+```shell
+bitcoind-test -daemon
+```
+```shell
+bcli -regtest createwallet test-wallet
+```
+
+I have a descriptor that you will use to test this feature.
+
+`or_d(pk(tprv8ZgxMBicQKsPerQj6m35no46amfKQdjY7AhLnmatHYXs8S4MTgeZYkWAn4edSGwwL3vkSiiGqSZQrmy5D3P5gBoqgvYP2fCUpBwbKTMTAkL/*),and_v(v:pk(tprv8ZgxMBicQKsPd3cbrKjE5GKKJLDEidhtzSSmPVtSPyoHQGL2LZw49yt9foZsN9BeiC5VqRaESUSDV2PS9w7zAVBSK6EQH3CZW9sMKxSKDwD),and_v(v:pk(tprv8iF7W37EHnVEtDr9EFeyFjQJFL6SfGby2AnZ2vQARxTQHQXy9tdzZvBBVp8a19e5vXhskczLkJ1AZjqgScqWL4FpmXVp8LLjiorcrFK63Sr),older(10))))`
+
+
+Assuming `tprv8ZgxMBicQKsPerQj6m35no46amfKQdjY7AhLnmatHYXs8S4MTgeZYkWAn4edSGwwL3vkSiiGqSZQrmy5D3P5gBoqgvYP2fCUpBwbKTMTAkL` is represented as A,
+
+`tprv8ZgxMBicQKsPd3cbrKjE5GKKJLDEidhtzSSmPVtSPyoHQGL2LZw49yt9foZsN9BeiC5VqRaESUSDV2PS9w7zAVBSK6EQH3CZW9sMKxSKDwD` is represented B and ,
+`tprv8iF7W37EHnVEtDr9EFeyFjQJFL6SfGby2AnZ2vQARxTQHQXy9tdzZvBBVp8a19e5vXhskczLkJ1AZjqgScqWL4FpmXVp8LLjiorcrFK63Sr` is represented as C.
+
+This descriptor consists of an `"or"` condition and an `"and"` condition.
+
+scriptPubKey from the descriptor will be
+```
+<pk(A)> OP_CHECKSIG OP_IFDUP OP_NOTIF
+  <pk(B)> OP_CHECKSIGVERIFY <pk(C)> OP_CHECKSIGVERIFY 10 OP_CHECKSEQUENCEVERIFY
+OP_ENDIF
+```
+
+
+Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
+
 
 ***
 
