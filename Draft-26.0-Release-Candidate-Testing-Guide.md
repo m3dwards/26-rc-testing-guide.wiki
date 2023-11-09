@@ -488,7 +488,7 @@ Let's look at the transactions on this test wallet and their fees:
 ```shell
 bcli -rpcwallet=test-wallet listtransactions
 ```
-```
+```shell
 [
   {
     ...
@@ -574,12 +574,222 @@ We will test this PR whilst testing the importmempool RPC.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
-1) Run on regtest
-2) Export mempool using???
-3) Import mempool using RPC
-4) Observe??
+This change allows for import of a mempool.dat file using an RPC which previously had to be put in a specific directory when starting bitcoind. To test this, we will run two bitcoinds on regtest initially connected and then disconnect them and move a mempool over manually.
 
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
+To support running two bitcoinds we will need to add a few extra variables and aliases into our shell.
+
+```shell
+mkdir ${DATA_DIR}2
+alias bitcoind-test2="$(echo $BINARY_PATH)/bitcoind -datadir=${DATA_DIR}2"
+alias bcli2="$(echo $BINARY_PATH)/bitcoin-cli -datadir=${DATA_DIR}2"
+```
+
+Configure the first bitcoind
+
+```shell
+echo "regtest=1" >> $DATA_DIR/bitcoin.conf
+```
+
+Configure the second bitcoind (on different ports to prevent port conflict on the host)
+
+```shell
+echo "regtest=1" >> ${DATA_DIR}2/bitcoin.conf
+echo "[regtest]" >> ${DATA_DIR}2/bitcoin.conf
+echo "port=12340" >> ${DATA_DIR}2/bitcoin.conf
+echo "rpcport=10340" >> ${DATA_DIR}2/bitcoin.conf
+```
+
+Start both bitcoinds
+
+```shell
+bitcoind-test -daemon
+bitcoind-test2 -daemon
+```
+
+Connect the two nodes together
+
+```shell
+bcli addnode localhost:12340 add
+```
+
+Check they are connected
+
+```shell
+bcli getpeerinfo
+```
+
+```shell
+[
+  {
+    "id": 0,
+    "addr": "localhost:12340",
+    "addrbind": "127.0.0.1:63880",
+    "network": "not_publicly_routable",
+    ...
+    "connection_type": "manual",
+    "transport_protocol_type": "v1",
+    "session_id": ""
+  }
+]
+```
+
+Create a wallet
+
+```shell
+bcli createwallet test-wallet
+```
+
+```shell
+{
+  "name": "test-wallet"
+}
+```
+
+Generate some blocks
+
+```shell
+bcli -rpcwallet=test-wallet -generate 101
+```
+
+Check both nodes saw the blocks
+
+```shell
+bcli -getinfo
+bcli2 -getinfo
+```
+
+```shell
+Chain: regtest
+Blocks: 101
+Headers: 101
+Verification progress: 100.0000%
+...
+```
+
+Let's disconnect the nodes
+
+```shell
+bcli addnode localhost:12340 remove
+bcli disconnectnode localhost:12340
+```
+
+Check they have been disconnected. Note, this can take a few seconds. Retry check until it's confirmed they are no longer connected.
+
+```shell
+bcli getpeerinfo
+```
+
+```shell
+[
+]
+```
+
+Get an address from the test wallet on the first bitcoind
+
+```shell
+bcli -rpcwallet=test-wallet getnewaddress
+```
+
+```shell
+bcrt1qyxe8cgrn6cvqjgpu9vux6m8rlddxgxx5rgms08
+```
+
+Send a transaction on the first bitcoind, leave it as unconfirmed
+
+```shell
+bcli -rpcwallet=test-wallet send '{"<address from above command>": 1}' null "unset" 10
+```
+
+Check mempool on the first bitcoind, we should see one transaction
+
+```shell
+bcli getmempoolinfo
+```
+
+```shell
+{
+  "loaded": true,
+  "size": 1,
+  "bytes": 141,
+  "usage": 1136,
+  "total_fee": 0.00001410,
+  "maxmempool": 300000000,
+  "mempoolminfee": 0.00001000,
+  "minrelaytxfee": 0.00001000,
+  "incrementalrelayfee": 0.00001000,
+  "unbroadcastcount": 1,
+  "fullrbf": false
+}
+```
+
+And because the two nodes are now disconnected, the second node won't have this in it's mempool
+
+```shell
+bcli2 getmempoolinfo
+```
+
+```shell
+{
+  "loaded": true,
+  "size": 0,
+  "bytes": 0,
+  "usage": 0,
+  "total_fee": 0.00000000,
+  "maxmempool": 300000000,
+  "mempoolminfee": 0.00001000,
+  "minrelaytxfee": 0.00001000,
+  "incrementalrelayfee": 0.00001000,
+  "unbroadcastcount": 0,
+  "fullrbf": false
+}
+```
+
+Let's export the mempool from the first bitcoind
+
+```shell
+bcli savemempool
+```
+
+```shell
+{
+  "filename": "/tmp/26-rc-test/regtest/mempool.dat"
+}
+```
+
+And import it on the second bitcoind
+
+```shell
+bcli2 importmempool /tmp/26-rc-test/regtest/mempool.dat
+```
+
+Now we should see that the mempool on the second node has this one transaction in it
+
+```shell
+bcli2 getmempoolinfo
+```
+
+```shell
+{
+  "loaded": true,
+  "size": 1,
+  "bytes": 141,
+  "usage": 1136,
+  "total_fee": 0.00001410,
+  "maxmempool": 300000000,
+  "mempoolminfee": 0.00001000,
+  "minrelaytxfee": 0.00001000,
+  "incrementalrelayfee": 0.00001000,
+  "unbroadcastcount": 0,
+  "fullrbf": false
+}
+```
+
+For this test we need to not only [cleanup the original datadir](#4-reset-testing-environment) but also we need to cleanup the second one:
+
+```shell
+bcli2 stop
+rm -r ${DATA_DIR}2
+```
 
 ***
 
