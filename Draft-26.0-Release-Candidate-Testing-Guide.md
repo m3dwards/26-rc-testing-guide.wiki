@@ -534,6 +534,8 @@ bcli -rpcwallet=test-wallet listtransactions
 
 Pay attention to the fees paid. The fee on the first transaction was 1410 sats and the fee on the second was 4230. If we add these two fees together we get 5640 sats but that's obviously paying for two transactions. So if we assume equal weight and divide by two we get an average of 2820 paid per tx. This is double the 1410 sats we paid when we asked for 10 sats a vbyte. So the average across both appears to be 20 sats per vbyte as requested by our second transaction.
 
+This test only used one ancestor but automatic bumping should affect all ancestor transactions. Try to make one or two more transactions at a different feerate and consider which transactions were bumped or not bumped.
+
 Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
 ***
