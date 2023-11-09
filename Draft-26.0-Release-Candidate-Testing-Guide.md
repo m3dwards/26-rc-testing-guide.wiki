@@ -795,21 +795,80 @@ rm -r ${DATA_DIR}2
 
 ## RPC: add getprioritisedtransactions
 
+The RPC `prioritisetransaction` allows you to "prioritise" a transaction in the mempool by treating it as if it had a higher fee than it actually does. This new RPC allows you to see which transactions have been prioritised and if they are in your mempool.
+
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
+We can test this RPC on regtest:
+
+```shell
+echo "regtest=1" >> $DATA_DIR/bitcoin.conf
+bitcoind-test -daemon
+```
+
+Let's create a wallet
+
+```shell
+bcli createwallet test-wallet
+```
+
+```shell
+{
+  "name": "test-wallet"
+}
+```
+
+And generate some blocks so that we have some funds
+
+```shell
+bcli -rpcwallet=test-wallet -generate 101
+```
+
+Get an address
+
+```shell
+bcli -rpcwallet=test-wallet getnewaddress
+```
+
+```shell
+bcrt1q24zllzdy3shs72hc9dq4kaegrjhe5gnhe5r4z4
+```
+
+Send a transaction to yourself with a 10 sat per vbyte fee
+
+```shell
+bcli -rpcwallet=test-wallet send '{"bcrt1q24zllzdy3shs72hc9dq4kaegrjhe5gnhe5r4z4": 1}' null "unset" 10
+```
+
+```shell
+{
+  "txid": "2f22473070db30ab29b16a17f31d1fedd07c018639752430c2f265641c277149",
+  "complete": true
+}
+```
+
+Let's prioritise this transaction and give it a boost of another 10 sats per vbyte
+
+```shell
+bcli prioritisetransaction <txid from tx above> 0 10
+```
+
+And finally call the getprioritisedtransactions RPC to see that it's prioritised, what the fee delta is and if it's in the mempool.
+
+```shell
+bcli getprioritisedtransactions
+```
+
+```shell
+{
+  "2f22473070db30ab29b16a17f31d1fedd07c018639752430c2f265641c277149": {
+    "fee_delta": 10,
+    "in_mempool": true
+  }
+}
+```
+
 Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
-Main contact: glozow
-
-### PR
-
-[bitcoin/bitcoin#27501](https://github.com/bitcoin/bitcoin/pull/27501) mempool / rpc: add getprioritisedtransactions, delete a mapDeltas entry when delta==0
-
-### Proposed way to test in testing guide
-
-1) Run on regtest
-2) Call RPC
-3) Observe??
 
 ***
 
