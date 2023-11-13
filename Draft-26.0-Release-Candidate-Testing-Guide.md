@@ -13,11 +13,9 @@ Changes covered in this testing guide include:
 
 * [V2 Transport - BIP 324](#V2-Transport---BIP-324) ([PR](https://github.com/bitcoin/bitcoin/pull/28196))
 * [TapMiniscript](#TapMiniscript) ([PR](https://github.com/bitcoin/bitcoin/pull/27255))
-* [Submit package](#Submit-Package) ([PR](https://github.com/bitcoin/bitcoin/pull/27609))
 * [macOS zip packaging](#MacOs-zip-packaging) [PR](https://github.com/bitcoin/bitcoin/pull/28432)
 * [Ancestor Aware Funding](#Ancestor-Aware-Funding) ([PR](https://github.com/bitcoin/bitcoin/pull/26152))
 * [Outbound connection management](#Outbound-connection-management) ([PR](https://github.com/bitcoin/bitcoin/pull/27213))
-* [RPC: Accept options as named-only parameters](#RPC-Accept-options-as-named-only-parameters) ([PR](https://github.com/bitcoin/bitcoin/pull/26485))
 * [RPC: Importmempool](#RPC-Importmempool) ([PR](https://github.com/bitcoin/bitcoin/pull/27460))
 * [RPC: add getprioritisedtransactions](#RPC-add-getprioritisedtransactions) ([PR](https://github.com/bitcoin/bitcoin/pull/27501))
 
@@ -80,7 +78,6 @@ The commands throughout the rest of the guide will look like:
 bcli [cli args]
 ```
 
-
 **Start node**
 ```shell
 echo "regtest=1" >> $DATA_DIR/bitcoin.conf
@@ -123,6 +120,8 @@ mkdir $DATA_DIR
 ***
 
 ## V2 Transport - BIP 324
+
+V2 transport if supported by both sides of a connection encrypts peer traffic. We will test this on signet by connecting to nodes that are known to support V2 transport.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
@@ -185,6 +184,8 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 ***
 
 ## TapMiniscript
+
+[Miniscript](https://bitcoinops.org/en/topics/miniscript/) is now supported inside a taproot descriptor. To test, we will use a simple miniscript using fragment `or_b` which allows one of two keys to be used to spend.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
@@ -370,41 +371,27 @@ Once the test is successful, don't forget to [stop your node and clean the datad
 
 ***
 
-## Submit package
-
-Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
-
-A signet version of this test is being devised to avoid having to run on mainnet. The issue is that a high fee environment is required which isn't straightforward to have on signet.
-
-Example steps on mainnet or signet (just for reference, run at your own risk if on mainnet):
-
-1) Generate an address
-2) Create a 1sat/vbyte tx A that sends money to it
-3) Create a 50 sat/vbyte tx B that spends from A
-4) Use submit package RPC and see if it gets added to mempool
-5) Transaction *shouldn't* propagate in a high fee environment
-
-Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
-
-***
-
 ## MacOs zip packaging
 
 This one should be relatively straightforward to test if you are on MacOS.
 
 Either:
 
-1) [Compile from source](https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md) on a mac and check zip works
+1) [Compile from source](https://github.com/bitcoin/bitcoin/blob/master/doc/build-osx.md) on a mac
 
 Or 
 
-2) Download [MacOs Zip](https://bitcoincore.org/bin/bitcoin-core-26.0/test.rc2/) from bitcoincore.org and check it works
+2) Download [MacOs Zip](https://bitcoincore.org/bin/bitcoin-core-26.0/test.rc2/) from bitcoincore.org
+
+It should be possible to extract the Bitcoin application, drag it to the Applications directory and run it. For the first run you may need to right click the application and click run to give MacOS permissions to run the downloaded app.
 
 Remember to shut bitcoin down as it will start running the initial block download on mainnet if you haven't configured a config file instructing it to do otherwise.
 
 ***
 
 ## Ancestor Aware Funding
+
+Transactions that use unconfirmed UTXOs as their input will now calculate the effective fee for all the transactions together and increase the fee on the child transaction to hit the desired fee.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
@@ -564,15 +551,12 @@ The idea is that before the PR a multi network node would be happy just connecti
 
 Once the test is successful, don't forget to [stop your node and clean the datadir](#4-reset-testing-environment).
 
-***
-
-## RPC: Accept options as named-only parameters
-
-We will test this PR whilst testing the importmempool RPC.
 
 ***
 
 ## RPC: Importmempool
+
+A new RPC is available to import a mempool.dat file without having to restart the node.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
