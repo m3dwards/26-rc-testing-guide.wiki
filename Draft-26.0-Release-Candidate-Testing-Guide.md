@@ -426,7 +426,7 @@ rm -r ${DATA_DIR}2
 
 ## V2 Transport - BIP 324
 
-V2 transport if supported by both sides of a connection encrypts peer traffic. We will test this on signet by connecting to nodes that are known to support V2 transport.
+V2 transport if supported by both sides of a connection encrypts peer traffic. In this guide, we will test this on signet by connecting to nodes that are known to support V2 transport but please feel free to run this on a different network.
 
 Before beginning make you you have already [stopped your node and cleaned the datadir](#4-reset-testing-environment).
 
