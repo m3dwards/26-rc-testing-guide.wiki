@@ -509,8 +509,8 @@ bitcoind-test -daemon
 Create two wallets
 
 ```shell
-bcli createwallet test-wallet
 bcli -named createwallet wallet_name=taproot-wallet blank=true descriptors=true
+bcli createwallet legacy-wallet
 ```
 
 To use this feature we will use a taproot + miniscript descriptor:
@@ -553,7 +553,7 @@ And import the descriptor into our wallet named taproot-wallet
 bcli -rpcwallet=taproot-wallet importdescriptors '[{"desc": "tr(tprv8ZgxMBicQKsPerQj6m35no46amfKQdjY7AhLnmatHYXs8S4MTgeZYkWAn4edSGwwL3vkSiiGqSZQrmy5D3P5gBoqgvYP2fCUpBwbKTMTAkL,or_b(pk(tprv8ZgxMBicQKsPd3cbrKjE5GKKJLDEidhtzSSmPVtSPyoHQGL2LZw49yt9foZsN9BeiC5VqRaESUSDV2PS9w7zAVBSK6EQH3CZW9sMKxSKDwD/*),s:pk(tprv8iF7W37EHnVEtDr9EFeyFjQJFL6SfGby2AnZ2vQARxTQHQXy9tdzZvBBVp8a19e5vXhskczLkJ1AZjqgScqWL4FpmXVp8LLjiorcrFK63Sr/*)))#sek2wh9v","timestamp": "now","active":true,"internal": true, "next": 0}]'
 ```
 
-Next we can give this wallet some funds by generating blocks and then try and spend back to our wallet named `test-wallet`.
+Next we can give this wallet some funds by generating blocks and then try and spend back to our wallet named `legacy-wallet`.
 
 Get an address:
 
@@ -573,7 +573,7 @@ bcli generatetoaddress 1 bcrt1pysnlw6me7prca487trt305dzymxzhkknj834j320cq2krrzl4
 
 Then generate 100 other blocks:
 ```shell
-bcli -rpcwallet=test-wallet -generate 100
+bcli -rpcwallet=legacy-wallet -generate 100
 ```
 
 Now we should be able to see that our taproot wallet has a UTXO ready to be spent:
@@ -606,7 +606,7 @@ To spend this, lets construct a payment using that output to a new address.
 First get a new address to send funds to:
 
 ```shell
-bcli -rpcwallet=test-wallet getnewaddress
+bcli -rpcwallet=legacy-wallet getnewaddress
 ```
 ```shell
 bcrt1qe47y9uckcgyssqzltj5djn4dp3kfmdm2tuxznd
@@ -627,7 +627,7 @@ bcli -rpcwallet=taproot-wallet send '{"bcrt1qe47y9uckcgyssqzltj5djn4dp3kfmdm2tux
 Mine a block
 
 ```shell
-bcli -rpcwallet=test-wallet -generate 1
+bcli -rpcwallet=legacy-wallet -generate 1
 ```
 ```shell
 {
