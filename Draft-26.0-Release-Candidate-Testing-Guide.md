@@ -447,8 +447,10 @@ Connect to a signet node supporting V2. Two nodes on signet that should support 
 * `175.45.182.145:38333`.
 
 ```shell
-bcli bcli addnode <node ip or hostname>:38333 add true
+bcli addnode <node ip or hostname>:38333 add true
 ```
+
+The `true` at end of the previous command instructs the addnode RPC to us V2 transport.
 
 Check that you have successfully connected using V2 Transport:
 
